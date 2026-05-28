@@ -1,92 +1,140 @@
-# Prox Founding Engineer Challenge
+# ProxWeld OmniPro 220 Support Agent
 
-<img src="product.webp" alt="Vulcan OmniPro 220" width="400" /> <img src="product-inside.webp" alt="Vulcan OmniPro 220 — inside panel" width="400" />
+A polished local demo for the Prox challenge: a manual-grounded AI support agent for the Vulcan OmniPro 220 multiprocess welder.
 
-## The Product
+The app uses the Anthropic Claude Agent SDK for answer generation, a local JSON retrieval index built from the PDFs in `files/`, and a Next.js UI that displays citations, extracted manual visuals, wiring diagrams, duty-cycle helpers, and troubleshooting flows.
 
-The [Vulcan OmniPro 220](https://www.harborfreight.com/omnipro-220-industrial-multiprocess-welder-with-120240v-input-57812.html) is a multiprocess welding system sold by Harbor Freight. It supports four welding processes (MIG, Flux-Cored, TIG, and Stick), runs on both 120V and 240V input, and has an LCD-based synergic control system.
-
-Its owner's manual is 48 pages of dense technical content. Duty cycle matrices across multiple voltages and amperages, polarity setup procedures that differ per welding process, wire feed mechanisms with specific tensioner calibrations, wiring schematics, troubleshooting matrices, weld diagnosis diagrams, and a full parts list.
-
-This is exactly the kind of product Prox exists for. Nobody knows how to use this machine straight out of the box but has time to read 48 page manual, but a complicated machine needs expert-level support.
-
-Additional video: https://www.youtube.com/watch?v=kxGDoGcnhBw
-
-## Your Job
-
-Build a multimodal reasoning agent for the Vulcan OmniPro 220 using the Claude Agent SDK. The agent must be able to answer deep technical questions about this product accurately, helpfully, and not just in text.
-
-The manuals are in the `files/` directory.
-
-**There is no limit to how far you can go.** You can integrate voice. You can build a full interactive experience. Sky is the limit. The more ambitious and polished, the better.
-
-## What We're Testing
-
-### 1. Deep Technical Accuracy
-
-Your agent needs to answer questions like these correctly:
-
-- "What's the duty cycle for MIG welding at 200A on 240V?"
-- "I'm getting porosity in my flux-cored welds. What should I check?"
-- "What polarity setup do I need for TIG welding? Which socket does the ground clamp go in?"
-
-We will test with questions that require cross-referencing multiple manual sections, understanding visual content (diagrams, schematics, charts), and handling ambiguous questions that need clarification from the user.
-
-### 2. Multimodal Responses
-
-This is the most important part. Your agent must not be text-only.
-
-- If someone asks about polarity setup, the agent should draw or show a diagram of which cable goes in which socket, not just describe it.
-- If the answer relates to a specific image in the manual (the wire feed mechanism, the front panel controls, the weld diagnosis examples), the agent should surface that image.
-- If a question is complex enough, the agent should generate interactive content: a duty cycle calculator, a troubleshooting flowchart, a settings configurator that takes process + material + thickness and outputs recommended wire speed and voltage.
-
-When something is too cognitively hard to explain in words, the agent should draw it. Real-time diagrams, interactive schematics, visual walkthroughs generated through code.
-
-For your agent to handle these responses well you need to reverse engineer Claude artifacts. Here are two places where you can start:
-- https://claude.ai/artifacts (see how Claude renders interactive artifacts in chat)
-- https://www.reidbarber.com/blog/reverse-engineering-claude-artifacts
-
-### 3. Tone and Helpfulness
-
-Imagine your user just bought this welder and is standing in their garage trying to set it up. They're not an idiot, but they're not a professional welder either.
-
-### 4. Knowledge Extraction Quality
-
-The manual has a mix of text, tables, labeled diagrams, schematics, and decision matrices. Some critical information exists only in images (the welding process selection chart, the weld diagnosis photos, the wiring schematic). We want to see that your agent understands and presents the visual content, not just the text.
-
-## Tech Requirements
-
-- Use the [Anthropic Claude Agent SDK](https://docs.anthropic.com) as the foundation for your agent.
-- The project must run locally with a single API key provided via `.env`.
-- You are responsible for your own API costs during development.
-
-## How to Present Your Work
-
-**This matters.** Your submission is not just the code — it's how you present it.
-
-- **Build a frontend.** The best way for us to evaluate your agent is if it has a clean, simple UI we can run immediately. This is realistically the only way to properly demo an agent like this.
-- **Hosting is a plus.** If you host it somewhere we can access without cloning, that's a strong signal. Not required, but it removes friction and shows initiative.
-- **Write a clear README.** Explain how your agent works, what design decisions you made, how knowledge is extracted and represented, and how to run it. Your documentation will be evaluated — we want to see how you think and communicate, not just how you code.
-- **Video walkthrough is a huge plus.** Record yourself demoing the agent and explaining your approach. Walk through the hard questions, show how it handles multimodal responses, explain your architecture. This gives us a much richer picture of your work than code alone.
-
-We should be running your agent within 2 minutes of cloning your repo:
+## Quick Start
 
 ```bash
 git clone <your-fork>
-cd <your-fork>
-cp .env.example .env   # we plug in our own Anthropic API key
-# your install command (npm install, uv install, etc.)
-# your run command (npm run dev, python app.py, etc.)
+cd prox-challenge
+cp .env.example .env
+# edit .env and set ANTHROPIC_API_KEY
+npm install
+npm run ingest
+npm run dev
 ```
 
-If it takes longer than that to set up, that's a problem.
+Open [http://localhost:3000](http://localhost:3000).
 
-## What to Submit
+Requirements: Node.js 20.9+ and Python 3. The ingestion script checks for PyMuPDF and tries to install it from `requirements.txt` if missing. If your Python environment blocks automatic installs, run:
 
-1. Fork this repo.
-2. Build your solution.
-3. Submit your fork URL through the form at [useprox.com/join/challenge](https://useprox.com/join/challenge).
+```bash
+python3 -m pip install -r requirements.txt
+```
 
-## What Happens Next
+## Environment
 
-We review submissions on a rolling basis and respond to every single one within a few days. Good luck.
+`.env`:
+
+```bash
+ANTHROPIC_API_KEY=your-api-key-here
+CLAUDE_MODEL=sonnet
+```
+
+`CLAUDE_MODEL` is optional. The app defaults to the Agent SDK `sonnet` alias.
+
+## Scripts
+
+```bash
+npm run ingest     # parse PDFs, extract page images, build data/index.json
+npm run dev        # start the local Next.js app
+npm run test       # sanity checks for retrieval/tools
+npm run typecheck  # TypeScript validation
+npm run lint       # ESLint validation
+npm run build      # production build
+npm run screenshots # capture demo screenshots, requires the app running locally
+```
+
+## Reviewer Demo Script
+
+Use this path to inspect the core product behavior in about 3 minutes:
+
+```bash
+cp .env.example .env
+# edit .env and set ANTHROPIC_API_KEY
+npm install
+npm run ingest
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000), then try:
+
+1. `For TIG welding, where should I connect the torch and ground clamp?`
+   Expect a direct setup answer, a short safety warning, citations to `owner-manual.pdf` around p.24, a TIG wiring helper, and a readable manual page modal.
+
+2. `What polarity should I use for flux-cored welding?`
+   Expect DCEN polarity guidance, the polarity/wiring helper, and owner manual evidence for flux-cored setup.
+
+3. `What settings should I start with for MIG welding 1/8 inch steel?`
+   Expect a cautious starting-settings answer, the selection chart visual, and `selection-chart.pdf` evidence. The chart support uses curated annotations in `data/manual-annotations.json`; it does not pretend full OCR was performed.
+
+4. `What is the duty cycle for MIG at 200A on 240V?`
+   Expect the duty-cycle visual and `owner-manual.pdf` p.7 evidence. A polarity/wiring helper should not appear unless the question also asks about setup or polarity.
+
+5. `My wire is feeding but I am not getting an arc. What should I check?`
+   Expect a concise troubleshooting flow, a short safety warning, and troubleshooting evidence from `owner-manual.pdf` p.43.
+
+## Architecture
+
+```text
+files/*.pdf
+   |
+   v
+scripts/ingest.py  -- PyMuPDF text/tables/page renders --> data/index.json
+                                                       --> public/extracted/*.png
+   |
+   v
+lib/manual-index.ts + lib/support-tools.ts
+   |
+   v
+app/api/chat/route.ts -- Claude Agent SDK query() with retrieved evidence
+   |
+   v
+Next.js chat UI -- answer + steps + citations + manual images + visual helpers
+```
+
+## How Grounding Works
+
+`npm run ingest` reads every PDF in `files/`, preserving source file, page number, section, text, extracted tables, and image references. Each page is also rendered into `public/extracted/` so the UI can show the exact manual page behind an answer. Chart-heavy pages can also use source-pinned curated annotations from `data/manual-annotations.json`.
+
+Retrieval is intentionally simple and local: lexical scoring with welding-specific synonyms and a few source-aware boosts for high-value pages such as specifications, polarity setup, controls, troubleshooting, and the visual selection chart. The selected chunks are passed to Claude through the Anthropic Claude Agent SDK with strict instructions to answer only from evidence and return structured JSON.
+
+## Multimodal Responses
+
+The app handles visuals in two ways:
+
+- Manual visuals: relevant rendered manual pages and extracted image blocks are shown as inspectable cards with filename/page captions.
+- Generated helpers: the UI renders structured helper data as wiring diagrams, duty-cycle meters, and troubleshooting flows for issues such as porosity, no arc, birdnesting, burnback, poor penetration, and unstable arc.
+
+This keeps the answer grounded while still going beyond plain text when diagrams or charts are easier to understand.
+
+## Example Questions
+
+- For TIG welding, where should I connect the torch and ground clamp?
+- What polarity should I use for flux-cored welding?
+- What settings should I start with for MIG welding 1/8 inch steel?
+- Why am I getting porosity in my weld?
+- What is the duty cycle at high amperage?
+- How do I set up the machine for Stick welding?
+- Which front panel control adjusts wire feed speed?
+- My wire is feeding but I am not getting an arc. What should I check?
+- What input voltage does the welder support?
+- Can you show me the relevant diagram from the manual?
+
+## Design Choices
+
+- Next.js keeps the demo easy to run as one local web app.
+- The Claude Agent SDK is used as the main agent framework through `query()` in `lib/agent.ts`.
+- JSON storage keeps setup fast and transparent for reviewers.
+- Page-level citations are mandatory; missing citations are treated as a product bug.
+- The selection chart is image-heavy, so ingestion stores source-pinned curated annotations from `data/manual-annotations.json` and always keeps the rendered chart available for visual inspection.
+- Duty cycle values come from the manual specifications/data plate pages and are rendered as a 10-minute weld/rest helper.
+
+## Known Limitations
+
+- The index is lexical, not vector-based. It is fast and robust for this small manual set, but semantic retrieval would improve broader phrasing coverage.
+- The selection chart PDF has little/no text layer. The app surfaces the chart visually and uses a source-pinned annotation, but it does not OCR every cell.
+- The agent refuses unsupported details rather than guessing; for ambiguous electrode-specific Stick polarity, check the chart or electrode packaging.
+- No API key is committed. The app requires `ANTHROPIC_API_KEY` in `.env` for chat responses.

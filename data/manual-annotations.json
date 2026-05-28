@@ -1,0 +1,34 @@
+[
+  {
+    "id": "annotation-selection-chart",
+    "source": "selection-chart.pdf",
+    "page": 1,
+    "section": "Welder Setup Selection Chart",
+    "text": "Curated annotation for the visual-only setup chart. The chart is the source to inspect for Vulcan OmniPro 220 starting settings by process, material thickness, wire or electrode, shielding gas, voltage, and wire speed. For MIG welding 1/8 inch mild steel, show this chart and give a cautious starting-point answer that tells the user to inspect the mild-steel 1/8 inch row and fine tune voltage and wire feed speed with test welds. Do not claim full-cell OCR was performed.",
+    "terms": [
+      "MIG 1/8 inch steel settings",
+      "MIG welding 1/8 inch mild steel",
+      "selection chart",
+      "starting settings",
+      "initial settings",
+      "material thickness",
+      "wire diameter",
+      "wire speed voltage",
+      "shielding gas",
+      "process selection"
+    ]
+  },
+  {
+    "id": "annotation-product-inside",
+    "source": "product-inside.webp",
+    "page": 0,
+    "section": "Product Reference",
+    "text": "Curated annotation for the product inside-panel photo. The photo shows the wire spool area, feed mechanism, polarity lead area, and quick setup reference. Use when explaining wire feed, spool loading, birdnesting, or where internal setup parts are located.",
+    "terms": [
+      "inside panel",
+      "wire feed mechanism",
+      "spool loading",
+      "birdnesting"
+    ]
+  }
+]
