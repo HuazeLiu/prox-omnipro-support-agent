@@ -19,10 +19,10 @@ The current app runs at `http://localhost:3000` when started with `npm run dev`.
 
 The following screenshots were generated from the running local app:
 
-- `demo-screenshots/demo-home.png` - landing page and empty chat state.
-- `demo-screenshots/demo-tig-wiring.png` - TIG cable setup answer with safety warning, wiring helper, citation, and manual page visual.
-- `demo-screenshots/demo-duty-cycle.png` - MIG duty cycle answer with duty cycle meter and manual citations.
-- `demo-screenshots/demo-troubleshooting.png` - no-arc troubleshooting answer with flowchart, citation, and manual page visual.
+- `docs/demo/demo-home.png` - landing page and empty chat state.
+- `docs/demo/demo-tig-wiring.png` - TIG cable setup answer with safety warning, wiring helper, citation, and manual page visual.
+- `docs/demo/demo-duty-cycle.png` - MIG duty cycle answer with duty cycle meter and manual citations.
+- `docs/demo/demo-troubleshooting.png` - no-arc troubleshooting answer with flowchart, citation, and manual page visual.
 
 ## Product Goal
 

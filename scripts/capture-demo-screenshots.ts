@@ -1,7 +1,7 @@
 import { chromium, type Page } from "playwright";
 
 const BASE_URL = process.env.DEMO_URL ?? "http://localhost:3000";
-const OUT_DIR = "demo-screenshots";
+const OUT_DIR = "docs/demo";
 
 const examples = [
   {
@@ -50,7 +50,7 @@ async function main() {
 
   await browser.close();
   console.log(
-    ["demo-screenshots/demo-home.png", ...examples.map((example) => example.file)].join("\n")
+    [`${OUT_DIR}/demo-home.png`, ...examples.map((example) => example.file)].join("\n")
   );
 }
 

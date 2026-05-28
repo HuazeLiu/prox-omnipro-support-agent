@@ -2,7 +2,20 @@
 
 A polished local demo for the Prox challenge: a manual-grounded AI support agent for the Vulcan OmniPro 220 multiprocess welder.
 
-The app uses the Anthropic Claude Agent SDK for answer generation, a local JSON retrieval index built from the PDFs in `files/`, and a Next.js UI that displays citations, extracted manual visuals, wiring diagrams, duty-cycle helpers, and troubleshooting flows.
+Ask setup, polarity, duty cycle, controls, or troubleshooting questions in plain English. The agent retrieves evidence from the bundled owner manual, quick-start guide, and selection chart, then answers with **page-level citations**, **manual page visuals**, and **generated wiring / duty-cycle / troubleshooting helpers**—not generic chat guesses.
+
+<p align="center">
+  <img src="docs/demo/demo-home.png" alt="ProxWeld landing page with sample questions and chat input" width="900" />
+</p>
+
+## See it in action
+
+| TIG setup & wiring | Duty cycle lookup | No-arc troubleshooting |
+| :---: | :---: | :---: |
+| <img src="docs/demo/demo-tig-wiring.png" alt="TIG torch and ground clamp answer with wiring diagram and manual citation" width="420" /> | <img src="docs/demo/demo-duty-cycle.png" alt="MIG duty cycle answer with duty-cycle meter and specifications citation" width="420" /> | <img src="docs/demo/demo-troubleshooting.png" alt="Wire feeding but no arc troubleshooting flow with manual evidence" width="420" /> |
+| Torch/ground placement, polarity helper, safety note, and `owner-manual.pdf` p.24 evidence | MIG @ 200A on 240V with duty-cycle meter and specs-page citation | Checklist flow, safety warning, and troubleshooting page from the manual |
+
+Under the hood: a local JSON index from `files/*.pdf`, retrieval in `lib/manual-index.ts`, structured answers via the **Anthropic Claude Agent SDK**, and a Next.js UI that renders citations, extracted manual images, and visual helpers.
 
 ## Quick Start
 
@@ -44,7 +57,7 @@ npm run test       # sanity checks for retrieval/tools
 npm run typecheck  # TypeScript validation
 npm run lint       # ESLint validation
 npm run build      # production build
-npm run screenshots # capture demo screenshots, requires the app running locally
+npm run screenshots # capture README demo images into docs/demo/ (app must be running)
 ```
 
 ## Reviewer Demo Script
